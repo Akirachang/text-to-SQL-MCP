@@ -1,0 +1,66 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "text-to-sql-mcp"
+version = "0.1.0"
+description = "An MCP server that connects LLM clients to PostgreSQL databases for text-to-SQL operations"
+authors = [
+    { name = "Akirachang", email = "akira.shengchang@gmail.com" }
+]
+readme = "README.md"
+requires-python = ">=3.11"
+keywords = ["mcp", "postgresql", "text-to-sql", "llm", "sql", "database"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+
+dependencies = [
+    "mcp>=0.1.0",
+    "asyncpg>=0.29.0",
+    "pydantic>=2.0.0",
+    "pydantic-settings>=2.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "black>=23.0.0",
+    "ruff>=0.1.0",
+    "mypy>=1.0.0",
+]
+
+[project.scripts]
+text-to-sql-mcp = "text_to_sql_mcp.server:run"
+
+[project.urls]
+Homepage = "https://github.com/yourusername/text-to-sql-mcp"
+Repository = "https://github.com/yourusername/text-to-sql-mcp"
+Issues = "https://github.com/yourusername/text-to-sql-mcp/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+text_to_sql_mcp = ["py.typed"]
+
+[tool.black]
+line-length = 88
+target-version = ["py311"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+select = ["E", "F", "I", "N", "W", "UP"]
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false
+disallow_incomplete_defs = false
